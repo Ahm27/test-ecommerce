@@ -1,0 +1,14 @@
+name: Sequential jobs
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "First job"
+  second:
+    needs: first
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "First job passed, so the second job can start"

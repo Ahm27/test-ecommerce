@@ -1,0 +1,9 @@
+name: Push event
+on: push
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "A commit was pushed"

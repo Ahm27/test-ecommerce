@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f8f5">
+    <meta name="description" content="Shop four everyday tech essentials in the Project Zero Store classroom demo.">
+    <title>Project Zero Store</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="container navigation" aria-label="Main navigation">
+        <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">Z</span> Project Zero Store</a>
+        <a class="nav-shop" href="#products">Shop</a>
+        <button class="cart-button" id="open-cart" type="button" aria-haspopup="dialog">Cart <span id="cart-count">0</span></button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="offer" id="offer" hidden></p>
+          <h1 id="hero-title">Upgrade your<br> everyday tech.</h1>
+          <p>Four essentials for the way you work, listen, and move.</p>
+          <a class="primary" href="#products">Shop essentials <span aria-hidden="true">↓</span></a>
+        </div>
+        <img class="hero-image" src="/images/headphones.jpg" alt="" fetchpriority="high">
+      </section>
+
+      <section id="products" class="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <h2 id="catalog-title">Tech essentials</h2>
+          <span>4 products</span>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+      <p class="visually-hidden" id="cart-status" role="status"></p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Project Zero Store · Classroom demo</span>
+        <span><span class="status-dot" aria-hidden="true"></span> <span id="environment"></span> <span aria-hidden="true">·</span> <span id="version"></span></span>
+      </div>
+    </footer>
+
+    <dialog id="cart" aria-labelledby="cart-title">
+      <header class="drawer-heading">
+        <h2 id="cart-title">Your cart</h2>
+        <form method="dialog"><button class="close" type="submit" aria-label="Close cart" autofocus>×</button></form>
+      </header>
+      <div id="cart-items"></div>
+      <section class="summary" aria-labelledby="summary-title">
+        <h3 id="summary-title">Order summary</h3>
+        <dl>
+          <div><dt>Subtotal</dt><dd id="subtotal">0 EGP</dd></div>
+          <div><dt>Savings</dt><dd id="savings">0 EGP</dd></div>
+          <div class="total"><dt>Total</dt><dd id="total">0 EGP</dd></div>
+        </dl>
+        <button class="primary" id="checkout" type="button" disabled>Simulate checkout</button>
+        <p id="checkout-status" role="status"></p>
+      </section>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

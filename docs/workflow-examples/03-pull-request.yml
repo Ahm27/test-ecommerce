@@ -1,0 +1,9 @@
+name: Pull request event
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "A pull request was opened or updated"

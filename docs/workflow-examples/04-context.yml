@@ -1,0 +1,13 @@
+name: GitHub context
+on: push
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print the event and ref
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: echo "$EVENT on $REF"

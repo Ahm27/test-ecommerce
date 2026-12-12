@@ -1,0 +1,82 @@
+# Reference only. If activated, use this in place of ci.yml and cd.yml to avoid duplicate runs.
+name: Complete CI and CD example
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate production candidate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run unit tests
+        run: npm test
+      - name: Build the storefront
+        run: npm run build
+
+  deploy:
+    name: Deploy and verify production
+    needs: validate
+    if: ${{ github.event_name == 'push' && vars.ENABLE_PRODUCTION_DEPLOY == 'true' }}
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: vercel-production
+      cancel-in-progress: false
+    env:
+      PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+    steps:
+      - name: Check the production URL
+        run: |
+          if [[ "$PRODUCTION_URL" != https://* ]]; then
+            echo "::error::Set PRODUCTION_URL to the public HTTPS production address."
+            exit 1
+          fi
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install the Vercel CLI
+        run: npm install --global vercel@55.0.0
+      - name: Pull production configuration and build
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          VITE_APP_ENV=Production vercel build --prod --token="$VERCEL_TOKEN"
+      - name: Deploy the prebuilt storefront
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: vercel deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN"
+      - name: Verify the public storefront
+        run: |
+          curl --fail --silent --show-error --location --retry 4 --retry-all-errors \
+            --retry-delay 3 --max-time 15 "${PRODUCTION_URL%/}/" --output storefront.html
+          if ! rg --fixed-strings 'id="product-grid"' storefront.html > /dev/null; then
+            echo "::error::The production address did not return the Project Zero storefront."
+            exit 1
+          fi
