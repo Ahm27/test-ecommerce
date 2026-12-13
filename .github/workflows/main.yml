@@ -1,0 +1,26 @@
+name: Continuous Integration
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Test and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+      - uses: actions/checkout@v4
+      - name: Install Nodejs
+      - uses: actions/setup-node@v4
+      - name: Install Dependencies
+      - run : npm ci
+      - name: test project
+      - run: npm test
+      -name: build project 
+      -run: npm run build
