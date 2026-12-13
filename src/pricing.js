@@ -1,8 +1,11 @@
-export function calculatePrice(price) {
+export function calculatePrice(price, discount) {
   if (!Number.isFinite(price) || price < 0) {
     throw new RangeError('Price must be a finite, non-negative number.');
   }
-  return price ;
+  if (!Number.isFinite(discount) || discount < 0 || discount > 100) {
+    throw new RangeError('Discount must be a number from 0 to 100.');
+  }
+  return price-(price* discount) ;
 }
 
 export function payableCents(price, discount) {

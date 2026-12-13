@@ -1,4 +1,4 @@
-export const discount = 0;
+export const discount = 10;
 
 export const products = [
   {
